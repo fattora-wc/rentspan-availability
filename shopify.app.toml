@@ -1,6 +1,6 @@
 client_id = "cbff6fc65708bc268b3eff00c9049c3d"
 name = "RentSpan Availability"
-application_url = "https://fitted-americas-spokesman-informal.trycloudflare.com"
+application_url = "https://rentspan-availability.onrender.com"
 embedded = true
 
 [access_scopes]
@@ -9,7 +9,7 @@ optional_scopes = [ ]
 use_legacy_install_flow = false
 
 [app_proxy]
-url = "https://fitted-americas-spokesman-informal.trycloudflare.com/proxy"
+url = "https://rentspan-availability.onrender.com/proxy"
 subpath = "rentspan"
 prefix = "apps"
 
@@ -29,7 +29,7 @@ api_version = "2026-07"
   topics = [ "app/scopes_update" ]
 
 [auth]
-redirect_urls = [ "https://fitted-americas-spokesman-informal.trycloudflare.com/auth/callback", "https://fitted-americas-spokesman-informal.trycloudflare.com/auth/shopify/callback", "https://fitted-americas-spokesman-informal.trycloudflare.com/api/auth/callback" ]
+redirect_urls = [ "https://rentspan-availability.onrender.com/auth/callback", "https://rentspan-availability.onrender.com/auth/shopify/callback", "https://rentspan-availability.onrender.com/api/auth/callback" ]
 
 [build]
 automatically_update_urls_on_dev = false
