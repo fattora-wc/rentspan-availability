@@ -1,0 +1,35 @@
+client_id = "cbff6fc65708bc268b3eff00c9049c3d"
+name = "RentSpan Availability"
+application_url = "https://fitted-americas-spokesman-informal.trycloudflare.com"
+embedded = true
+
+[access_scopes]
+scopes = "read_products,write_products,read_orders,read_publications,write_publications,write_app_proxy"
+optional_scopes = [ ]
+use_legacy_install_flow = false
+
+[app_proxy]
+url = "https://fitted-americas-spokesman-informal.trycloudflare.com/proxy"
+subpath = "rentspan"
+prefix = "apps"
+
+[webhooks]
+api_version = "2026-07"
+
+[[webhooks.subscriptions]]
+  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+  uri = "/webhooks/compliance"
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/uninstalled"
+  topics = [ "app/uninstalled" ]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/scopes_update"
+  topics = [ "app/scopes_update" ]
+
+[auth]
+redirect_urls = [ "https://fitted-americas-spokesman-informal.trycloudflare.com/auth/callback", "https://fitted-americas-spokesman-informal.trycloudflare.com/auth/shopify/callback", "https://fitted-americas-spokesman-informal.trycloudflare.com/api/auth/callback" ]
+
+[build]
+automatically_update_urls_on_dev = false

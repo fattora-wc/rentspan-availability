@@ -1,0 +1,29 @@
+{{ 'rentspan.css' | asset_url | stylesheet_tag }}
+{% assign variant = product.selected_or_first_available_variant %}
+<div class="rs-box rs-booking" id="rs-book-{{ block.id }}"
+  data-proxy="/apps/rentspan"
+  data-product-id="{{ product.id }}"
+  data-variant-id="{{ variant.id }}"
+  data-title="{{ product.title | escape }}"
+  data-price="{{ variant.price | divided_by: 100.0 }}"
+  data-currency="{{ cart.currency.iso_code }}"
+  data-money="{{ shop.money_format | escape }}">
+  <h3>{{ block.settings.heading }}</h3>
+  <div class="rs-nav"><button type="button" class="rs-prev">&lsaquo;</button><strong class="rs-month"></strong><button type="button" class="rs-next">&rsaquo;</button></div>
+  <div class="rs-cal"></div>
+  <div class="rs-msg rs-summary">Loading availability...</div>
+  <button type="button" class="rs-btn rs-add" disabled>{{ block.settings.button }}</button>
+  <div class="rs-msg rs-status"></div>
+</div>
+<script src="{{ 'rentspan-booking.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Rental booking calendar",
+  "target": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Pick your rental dates" },
+    { "type": "text", "id": "button", "label": "Button label", "default": "Reserve and add to cart" }
+  ]
+}
+{% endschema %}
